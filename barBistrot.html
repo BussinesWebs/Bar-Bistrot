@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========= METADATOS BÁSICOS ========= -->
+  <meta charset="UTF-8" />
+  <title>Bar Bistrot | Alcobendas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Bar Bistrot en Alcobendas. Tapas, raciones y buen ambiente en Av. de Camilo José Cela, 9." />
+
+  <!-- ========= ESTILOS GENERALES ========= -->
+  <style>
+    /* Paleta de colores clara y cálida */
+    :root {
+      --primary: #c56a3a;
+      --primary-dark: #a0522d;
+      --bg: #faf5ef;
+      --bg-soft: #fffaf4;
+      --text: #333333;
+      --muted: #777777;
+      --border-soft: #e3d6c5;
+      --radius: 16px;
+      --shadow-soft: 0 8px 18px rgba(0, 0, 0, 0.08);
+      --max-width: 1100px;
+    }
+
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ========= CABECERA / NAVBAR ========= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 245, 239, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e7ddcf;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Logo del bar */
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .logo-main {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Enlaces del menú */
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Lado derecho del header (teléfono + botón) */
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--muted);
+    }
+
+    .pill strong {
+      color: var(--text);
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.22);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+    }
+
+    /* ========= CONTENIDO PRINCIPAL ========= */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.8rem 1.2rem 3rem;
+    }
+
+    /* ========= SECCIÓN HERO (PRIMER BLOQUE) ========= */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 2.2rem;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 26px;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-soft);
+      margin-top: 1.8rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Pequeña etiqueta sobre el título */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #26a35a;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary-dark);
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 30rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
+    }
+
+    .hero-chip {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .hero-note {
+      color: var(--muted);
+    }
+
+    /* Columna derecha del hero con fondo de foto de restaurante */
+    .hero-right {
+      position: relative;
+      min-height: 220px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      /* 
+         🔸 AQUÍ PONES TU FOTO REAL DEL RESTAURANTE
+         Sustituye 'hero-restaurante.jpg' por la ruta de tu imagen.
+      */
+      background-image: url("hero-restaurante.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem 1.3rem;
+    }
+
+    /* Capa semitransparente para que se lea el texto sobre la foto */
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.05));
+    }
+
+    .hero-photo-text {
+      position: relative;
+      background: rgba(255,255,255,0.92);
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .hero-photo-title {
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-photo-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ========= SECCIONES GENÉRICAS ========= */
+    section {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card + .card {
+      margin-top: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .highlight-pill {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fffaf4;
+      color: var(--muted);
+    }
+
+    /* ========= FRANJA CON FONDO DE FOTO ========= */
+    .bg-band {
+      margin-top: 3rem;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      min-height: 200px;
+      /* 
+         🔸 AQUÍ PONES OTRA FOTO DEL RESTAURANTE O DETALLE (copas, platos…)
+         Sustituye 'fondo-restaurante.jpg' por la ruta real.
+      */
+      background-image: url("fondo-restaurante.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Capa oscura sutil sobre la foto */
+    .bg-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+
+    .bg-band-content {
+      position: relative;
+      color: #ffffff;
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .bg-band-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .bg-band-text {
+      font-size: 0.9rem;
+      max-width: 36rem;
+      opacity: 0.95;
+    }
+
+    /* ========= CARTA ========= */
+    .menu-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .menu-item span:first-child {
+      font-weight: 500;
+    }
+
+    .menu-item span:last-child {
+      color: var(--muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Contenedor para el botón de descarga de la carta */
+    .menu-download {
+      margin-top: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+    }
+
+    /* ========= HORARIO Y CONTACTO ========= */
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1.5rem;
+      font-size: 0.9rem;
+      margin-top: 0.7rem;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .schedule-day {
+      color: var(--muted);
+    }
+
+    .schedule-time {
+      font-weight: 500;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.9rem 1.8rem;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-info div span {
+      display: block;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      margin-top: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+
+    /* ========= MAPA ========= */
+    .map-wrapper {
+      margin-top: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      min-height: 260px;
+      background: #ffffff;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 260px;
+      border: 0;
+    }
+
+    /* ========= GALERÍA SIMPLE ========= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      height: 160px;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fbe0c1, #f5b892);
+    }
+
+    .gallery-item span {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.6rem;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* ========= ANIMACIONES AL HACER SCROLL ========= */
+    /* 
+       Elementos que se revelan al hacer scroll.
+       Se añade la clase .visible desde JavaScript.
+    */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-left {
+      transform: translateX(-30px);
+    }
+
+    .reveal-right {
+      transform: translateX(30px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ========= PIE DE PÁGINA ========= */
+    footer {
+      border-top: 1px solid #e3d6c5;
+      padding: 1.4rem 1.2rem 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      background: #fffaf4;
+      margin-top: 1.5rem;
+    }
+
+    footer span {
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        min-height: 200px;
+        order: -1; /* La “foto” aparece arriba en móvil */
+      }
+      .nav-links {
+        display: none; /* Simplificación del menú en móvil */
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact-info {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bg-band-content {
+        padding: 1.8rem 1.3rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-inline: 1rem;
+      }
+      .hero {
+        padding-inline: 1rem;
+      }
+      .schedule {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========= CABECERA CON LOGO, MENÚ Y BOTONES ========= -->
+  <header>
+    <nav class="nav">
+      <!-- Logo del bar -->
+      <div class="logo">
+        <span class="logo-main">BAR BISTROT</span>
+        <span class="logo-sub">Alcobendas · Madrid</span>
+      </div>
+
+      <!-- Enlaces de navegación (versión escritorio) -->
+      <div class="nav-links">
+        <a href="#sobre">Sobre nosotros</a>
+        <a href="#carta">Carta</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Ubicación</a>
+      </div>
+
+      <!-- Teléfono y botón de reserva -->
+      <div class="nav-cta">
+        <div class="pill">
+          Tel. <strong>+34 912 41 62 12</strong>
+        </div>
+        <button class="btn" onclick="window.location.href='tel:+34912416212'">
+          Reservar por teléfono
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========= CONTENIDO PRINCIPAL ========= -->
+  <main>
+    <!-- ========= SECCIÓN HERO (PORTADA) ========= -->
+    <section class="hero reveal">
+      <!-- Columna izquierda: texto principal -->
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Abierto hoy · tapas, raciones y copas
+        </div>
+
+        <h1><span>Bar Bistrot</span>, tu bar de siempre en Alcobendas</h1>
+
+        <p class="hero-sub">
+          Tapas, raciones y hamburguesas en un ambiente acogedor, con buena música
+          y una terraza perfecta para compartir cañas con amigos o en familia.
+        </p>
+
+        <div class="hero-meta">
+          <span class="hero-chip">⭐ 4,4/5 en Google</span>
+          <span class="hero-chip">💶 Precio medio: 20–30 € por persona</span>
+          <span class="hero-chip">📍 Av. de Camilo José Cela, 9</span>
+        </div>
+
+        <div class="hero-actions">
+          <!-- Botón para ir a la carta en la misma página -->
+          <button class="btn"
+                  onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">
+            Ver carta destacada
+          </button>
+
+          <!-- Enlace de descarga de carta (PDF) directamente desde el hero -->
+          <a class="btn-outline" href="carta-bar-bistrot.pdf" download>
+            <!-- OJO: cambia el nombre del archivo por el tuyo real -->
+            📥 Descargar carta
+          </a>
+
+          <span class="hero-note">
+            Sin reservas online · Llámanos para reservar tu mesa
+          </span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: bloque tipo “foto” con imagen de restaurante -->
+      <div class="hero-right reveal-right">
+        <div class="hero-photo">
+          <div class="hero-photo-text">
+            <div class="hero-photo-title">Terraza y barra siempre animadas</div>
+            <div class="hero-photo-sub">
+              Ideal para el vermut del fin de semana, afterwork entre semana
+              o una cena informal con amigos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= SECCIÓN: SOBRE NOSOTROS ========= -->
+    <section id="sobre" class="reveal">
+      <h2 class="section-title">Sobre Bar Bistrot</h2>
+      <p class="section-subtitle">
+        Un bar de barrio moderno, donde la cerveza bien tirada se combina con tapas
+        cuidadas y platos sencillos pero hechos con cariño.
+      </p>
+
+      <div class="grid-2">
+        <!-- Columna izquierda: descripción del local -->
+        <div class="reveal-left">
+          <div class="card">
+            <h3>Un sitio para cualquier momento del día</h3>
+            <p>
+              Bar Bistrot es ese sitio al que puedes venir a desayunar, tomar
+              el aperitivo, comer algo rápido al mediodía o alargar la noche
+              entre amigos. Barra, mesas altas y una terraza donde se está a gusto
+              todo el año.
+            </p>
+            <div class="highlights">
+              <span class="highlight-pill">Tapas y raciones para compartir</span>
+              <span class="highlight-pill">Hamburguesas y bocados caseros</span>
+              <span class="highlight-pill">Terraza exterior</span>
+              <span class="highlight-pill">Ambiente informal y cercano</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Nuestro estilo de cocina</h3>
+            <p>
+              Clásicos que nunca fallan: tortilla, croquetas, calamares,
+              hamburguesas, tostas y postres caseros. Una carta pensada para
+              compartir y repetir.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: lo más pedido -->
+        <div class="reveal-right">
+          <div class="card">
+            <h3>Lo que más nos piden</h3>
+            <div class="highlights">
+              <span class="highlight-pill">Pincho de tortilla</span>
+              <span class="highlight-pill">Hamburguesa especial</span>
+              <span class="highlight-pill">Patatas bravas</span>
+              <span class="highlight-pill">Tarta de queso</span>
+            </div>
+            <p class="menu-note">
+              *Ejemplo basado en opiniones habituales. Adáptalo a los platos reales del bar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= FRANJA CON FOTO DE FONDO (ESTILO LA VAGONETA) ========= -->
+    <section class="bg-band reveal">
+      <div class="bg-band-content">
+        <div class="bg-band-title">Tapas, cañas y buenos ratos</div>
+        <div class="bg-band-text">
+          Ya sea para tomar un vermut al sol, picar algo antes de un partido
+          o celebrar una cena con amigos, Bar Bistrot es ese sitio al que
+          siempre apetece volver.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= SECCIÓN: CARTA ========= -->
+    <section id="carta" class="reveal">
+      <h2 class="section-title">Carta destacada</h2>
+      <p class="section-subtitle">
+        Aquí mostramos algunos platos como ejemplo. Puedes cambiar nombres y precios
+        para que coincidan exactamente con la carta real del Bar Bistrot.
+      </p>
+
+      <!-- Bloques de categorías de carta -->
+      <div class="menu-categories">
+        <!-- Tapas y raciones -->
+        <div class="card reveal-left">
+          <h3>Tapas &amp; raciones</h3>
+          <div class="menu-item">
+            <span>Pincho de tortilla española</span>
+            <span>3,00 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Patatas bravas Bistrot</span>
+            <span>6,50 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Calamares a la andaluza</span>
+            <span>10,50 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Croquetas caseras (jamón / pollo)</span>
+            <span>8,90 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Tabla de quesos</span>
+            <span>14,00 €</span>
+          </div>
+        </div>
+
+        <!-- Hamburguesas y principales -->
+        <div class="card reveal">
+          <h3>Hamburguesas &amp; principales</h3>
+          <div class="menu-item">
+            <span>Hamburguesa Bar Bistrot</span>
+            <span>12,90 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Hamburguesa de pollo crujiente</span>
+            <span>11,90 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Tosta de solomillo y brie</span>
+            <span>11,50 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Ensalada de burrata y tomate</span>
+            <span>10,50 €</span>
+          </div>
+        </div>
+
+        <!-- Postres y bebidas -->
+        <div class="card reveal-right">
+          <h3>Postres &amp; bebidas</h3>
+          <div class="menu-item">
+            <span>Tarta de queso casera</span>
+            <span>5,50 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Brownie con helado</span>
+            <span>5,90 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Café expreso / cortado</span>
+            <span>1,60 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Caña de cerveza</span>
+            <span>2,20 €</span>
+          </div>
+          <div class="menu-item">
+            <span>Tinto de verano</span>
+            <span>3,00 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque de descarga de carta (PDF) -->
+      <div class="menu-download">
+        <!-- IMPORTANTE: cambia el href por el nombre real del PDF de la carta -->
+        <a class="btn-outline" href="carta-bar-bistrot.pdf" download>
+          📥 Descargar carta completa (PDF)
+        </a>
+        <span class="menu-note">
+          Sube tu archivo <strong>carta-bar-bistrot.pdf</strong> al servidor o cámbialo por el nombre real.
+        </span>
+      </div>
+
+      <p class="menu-note">
+        Los precios son orientativos para la web. Ajusta todo para que coincida con la carta del local.
+      </p>
+    </section>
+
+    <!-- ========= SECCIÓN: GALERÍA ========= -->
+    <section id="galeria" class="reveal">
+      <h2 class="section-title">Galería</h2>
+      <p class="section-subtitle">
+        Aquí puedes mostrar fotos del interior, la terraza y algunos de tus platos.
+        Ahora mismo hay imágenes de ejemplo que puedes sustituir.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal-left">
+          <div class="gallery-placeholder"></div>
+          <span>Barra</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder"></div>
+          <span>Terraza</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder"></div>
+          <span>Tapas y raciones</span>
+        </div>
+        <div class="gallery-item reveal-right">
+          <div class="gallery-placeholder"></div>
+          <span>Hamburguesas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= SECCIÓN: CONTACTO / UBICACIÓN ========= -->
+    <section id="contacto" class="reveal">
+      <h2 class="section-title">Ubicación &amp; contacto</h2>
+      <p class="section-subtitle">
+        Estamos en el corazón de Alcobendas, muy cerca de la estación de metro
+        Manuel de Falla, en la Avenida de Camilo José Cela.
+      </p>
+
+      <div class="grid-2">
+        <!-- Columna izquierda: datos de contacto y horario -->
+        <div class="reveal-left">
+          <div class="card">
+            <h3>Cómo llegar</h3>
+            <div class="contact-info">
+              <!-- Dirección -->
+              <div>
+                <span class="label">Dirección</span>
+                <span>Av. de Camilo José Cela, 9</span>
+                <span>28100 Alcobendas, Madrid</span>
+              </div>
+
+              <!-- Teléfono -->
+              <div>
+                <span class="label">Teléfono</span>
+                <span><a href="tel:+34912416212">+34 912 41 62 12</a></span>
+              </div>
+
+              <!-- Transporte -->
+              <div>
+                <span class="label">Transporte</span>
+                <span>Metro: Manuel de Falla</span>
+                <span>Varios autobuses cercanos</span>
+              </div>
+
+              <!-- Redes sociales (ejemplo) -->
+              <div>
+                <span class="label">Redes sociales</span>
+                <div class="social-links">
+                  <!-- Cambia enlaces por los reales si existen -->
+                  <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horarios de apertura -->
+            <h3 style="margin-top:1.2rem;">Horario</h3>
+            <div class="schedule">
+              <div class="schedule-row">
+                <span class="schedule-day">Lunes</span>
+                <span class="schedule-time">12:00 – 00:00</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Martes</span>
+                <span class="schedule-time">Cerrado</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Miércoles</span>
+                <span class="schedule-time">12:00 – 00:00</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Jueves</span>
+                <span class="schedule-time">12:00 – 00:00</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Viernes</span>
+                <span class="schedule-time">12:00 – 01:00</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Sábado</span>
+                <span class="schedule-time">12:00 – 01:00</span>
+              </div>
+              <div class="schedule-row">
+                <span class="schedule-day">Domingo</span>
+                <span class="schedule-time">12:00 – 00:00</span>
+              </div>
+            </div>
+            <p class="menu-note">
+              *Horarios orientativos. Revisa y actualiza según el horario real del bar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: mapa incrustado de Google Maps -->
+        <div class="reveal-right">
+          <div class="map-wrapper">
+            <!-- Sustituye el src por tu propio iframe de Google Maps si lo prefieres -->
+            <iframe
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.9157252029544!2d-3.6594542236453646!3d40.545764571423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422c84a60898bf%3A0x3c4242ec09b94946!2sBar%20Bistrot!5e0!3m2!1ses!2ses!4v1700000000000">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========= PIE DE PÁGINA ========= -->
+  <footer>
+    <div>© <span id="year"></span> Bar Bistrot · Av. de Camilo José Cela, 9 · Alcobendas, Madrid</div>
+    <span>Web informativa no oficial. Carta y horarios sujetos a cambios en el local.</span>
+  </footer>
+
+  <!-- ========= SCRIPTS ========= -->
+  <script>
+    // 1) Año automático en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2) Animaciones al hacer scroll con IntersectionObserver
+    //    Añadimos la clase .visible cuando el elemento entra en pantalla.
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Si no quieres que se repita la animación, descomenta la línea siguiente:
+          // observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
